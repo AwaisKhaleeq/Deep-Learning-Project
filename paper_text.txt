@@ -1,0 +1,1098 @@
+ORIGINAL ARTICLE
+NLP-based clinical text classification and sentiment analyses
+of complex medical transcripts using transformer model and machine
+learning classifiers
+Pratiyush Guleria1
+Received: 11 August 2024 / Accepted: 25 September 2024 / Published online: 18 November 2024
+/C211The Author(s), under exclusive licence to Springer-Verlag London Ltd., part of Springer Nature 2024
+Abstract
+A foundation model in software design could be the fundamental framework or structure that a system is constructed
+around. This could comprise building blocks, libraries, or approaches to design that offer a strong foundation for creatingmore sophisticated software systems. A proposed software foundation framework illustrates the transformation of tradi-
+tional models to potential advanced models. As a part of this objective, machine learning classiﬁers and pre-trained BERT
+and LSTM models are employed on a complex transcript dataset for context analysis and comparative of both modelsmetrics is done to ML classiﬁers. The LSTM, a type of RNN, outperformed the ML classiﬁers in performing text
+classiﬁcation from complex medical transcriptions. The accuracy achieved by LSTM is 0.94 with a precision of 0.87, and
+F1-score value is 0.90. SVM has an accuracy of 0.65 and a F1-score value of 0.64, whereas the convolutional neuralnetwork has an accuracy of 0.66 and F1-score value is 0.65. The metrics shows that LSTM, BERT models perform better
+to other ML classiﬁers and ensemblers in text classiﬁcation of medical transcripts.
+Keywords BERT /C1Foundation /C1Learning /C1LSTM /C1Machine /C1Medical /C1Train
+1 Introduction
+A review of medical imaging applications including the
+diagnosis of diseases using X-ray, magnetic resonance
+imaging (MRI), computed tomography (CT) scans, andhistopathological images has seen extensive use of deep
+learning (DL) models, notably convolutional neural net-
+works (CNNs). The various studies of transfer learning(TL) and DL in the healthcare industry draw attention to
+how these methods may advance clinical judgement, pre-
+dictive modelling, medical image analysis, and other areasof healthcare. This survey study provides an overview of
+DL methods used for picture classiﬁcation, segmentation,
+and detection in medical imaging. It talks about deeplearning’s beneﬁts, drawbacks, and possible uses in the
+medical ﬁeld [ 1]. In order to classify medical images, thisstudy investigates transfer learning methods. In comparison
+with training from scratch, the authors examine whether
+features acquired from CNN models that have already been
+pre-trained on natural images may be applied to medical
+image datasets with better results [ 2]. This work assesses
+the performance of bidirectional encoder representations
+from transformers (BERT) and embeddings from language
+models (ELMo), two transfer learning models, on tenbiomedical natural language processing (NLP) tasks. It
+illustrates the advantages of TL in named entity recognition
+and medical text categorization in biomedical analyses oftext [ 3]. This work investigates the use of DL in the
+analysis of electrocardiogram (ECG) data. Early identiﬁ-
+cation of heart illnesses is now possible because to thescientists’ deep CNN model, which they devised. It is able
+to recognize abnormal ECG sequences [ 4]. Deep belief
+networks (DBNs) and unsupervised pre-training are twokey DL approaches that were ﬁrst presented in this
+groundbreaking research. The efﬁciency of DBNs in low-
+ering the dimensionality of high-dimensional data wasillustrated by the authors, creating opportunities for the use
+of DL in a variety of ﬁelds, including medicine [ 5]. The
+&Pratiyush Guleria
+pratiyush@nielit.gov.in
+1National Institute of Electronics and Information Technology(NIELIT) Shimla, Shimla, Himachal Pradesh, India
+123Neural Computing and Applications (2025) 37:341–366
+https://doi.org/10.1007/s00521-024-10482-x (0123456789().,-volV) (0123456789().,-volV)
+
+traditional approach to healthcare has undergone a radical
+transformation due to the convergence of artiﬁcial intelli-
+gence (AI) and data science. By creating machine learning
+(ML) models that assist in identifying and comprehendingimagery patterns and provide clinicians with information to
+suggest appropriate measures, these technologies have
+completely changed the way that healthcare is provided[6].The use of deep CNNs for computer-aided detection in
+medical imaging was examined in this work. The authors
+looked at various CNN architectures and emphasized the
+value of transfer learning, which is the process of opti-
+mizing previously trained models on sizable datasets forparticular medical imaging applications. The results shed
+light on how DL models are created and optimized for the
+processing of medical images [ 2]. The authors of this work
+illustrated how DL algorithms can be used to classify skin
+cancer. They achieved results similar to dermatologists by
+training a deep CNN to classify photos of skin cancer. Theresults underscore the potential of DL for automated der-
+matological diagnosis [ 7]. This study shows how to diag-
+nose pneumonia from chest X-ray pictures using deeplearning. A deep CNN model created by the authors per-
+formed at par with radiologists with specialized expertise
+[8]. In order to identify anomalies, tumours, and other
+medical issues, these computational models learn to rec-
+ognize patterns as well as characteristics in the images. By
+examining patient data from electronic health records(EHRs), genomic data, and medical records, DL methods
+can help in disease diagnosis. Using EHR data, the authors
+offer a novel approach called deep patient that learnspatient descriptions via stacked autoencoders and forecasts
+potential clinical outcomes [ 9]. The use of DL to clinical
+decision-making with EHR is examined in this research.The authors provide a deep neural network model that
+outperforms conventional methods in predicting the prob-
+ability of patient fatality [ 10]. In order to enable prompt
+identiﬁcation and personalized treatment regimens, models
+can be trained to forecast the probability that a patient will
+have a particular ailment or disease. Drug research anddevelopment procedures are being sped up in part through
+DL. A large database of molecular structures and properties
+can be analysed by models to ﬁnd prospective drug can-didates, predict drug-target relationships, and improve drug
+design. In this situation, TL can be used to ﬁne-tune pre-
+trained models for speciﬁc drug-related tasks using genericchemical or physiological information. Information from
+medical literature, clinical notes, and patient records has
+been extracted and analysed using NLP approaches mixedwith DL. Clinical decision-making, automated coding and
+billing, information extraction, and summarization of
+medical texts can all be aided by these models. Wearabletechnology and DL algorithms can be combined to remo-
+tely track patients. DL models can be used to process datafrom sensors in order to ﬁnd abnormalities, forecast health
+decline, and facilitate early treatment of chronic illnesses.
+It can assist in creating individualized remedies when
+paired with genetic data, clinical data, and patient histories.The complex datasets can be analysed by models to ﬁnd
+biomarkers, forecast treatment outcomes, and suggest
+customized treatments. Social media microblogging ser-vices, such as LinkedIn and Twitter, generate enormous
+volumes of data, and therefore, as a result, research on
+opinion analysis and text message exploration strategies is
+focussed [ 11]. TL is a technique that enables the infor-
+mation acquired from training a model on one task ordataset to be translated and employed to another task or
+dataset that is unrelated but still relevant. Because there are
+not many large, annotated datasets available in thehealthcare industry, transfer learning can be advantageous.
+A smaller dataset tailored to a healthcare job can be used to
+ﬁne-tune pre-trained models, such as those trained onnatural photos or general medical pictures, negating the
+need for vast labelled data. Utilizing pre-trained feature
+extraction frameworks for the healthcare industry mayentail keeping the model’s lower layers, which capture
+generic features, frozen while training its upper levels with
+data unique to the target job. Author [ 12] has implemented
+feature ranking techniques where SHAP (SHapley Additive
+exPlanations) values are used with ML techniques for
+feature ranking. By utilizing the learned representationsfrom the previously trained model, this method shortens
+training time while improving accuracy. A pre-trained
+model that aids in solving problems with computer vision,reinforcement learning, and natural language comprehen-
+sion could be considered a foundation model in the context
+of DL or ML. Examples of such include BERT and GPT(generative pre-trained transformer) from OpenAI. These
+models are trained on massive amounts of data, and then
+they may be customized for speciﬁc tasks. Large-scale pre-training on a variety of datasets is frequently utilized by
+foundation models. This enables them to extract a wide
+variety of information from the training set of data. Bigdata, cloud computing, and Internet of Things (IoT) based
+services are study areas that are transforming the IT
+industry in addition to AI. The paradigm for modifying thetraditional software engineering process to incorporate,
+among other technologies, AI, ML, and IoT is shown in
+Fig. 1. To answer industry requests and address challenges,
+the following new technical applications are designed
+using the software engineering paradigm shown in Fig. 1.
+One of the concerning uses of the foundation model that
+is covered in the proposed work is the identiﬁcation of the
+medical transcripts. Combining graph-based neural net-
+works with evolutionary algorithms can yield better textdata for text augmentation. The data is characterized using
+on-term frequency distribution and inverse document342 Neural Computing and Applications (2025) 37:341–366
+123
+
+frequency weighting through the application of semantic
+techniques. The authors employed DL models such as
+CNN, LSTM, recurrent neural network (RNN), and gated
+recurrent unit (GRU) in addition to ML methods in themeasurement and evaluation step [ 13]. One of the problems
+with neural networks is explainability. A neural network’s
+explainability can be added while taking a number ofelements into account. Three factors affect effective cate-
+gorization are the complexity of the model, the pre-pro-
+cessing method, and the length of the text [ 14]. In addition
+to ML, NLP, feature extraction, and data mining offer ways
+to determine whether a document is fake news or not [ 15].
+The following is the intended work’s main contribution:
+1. This study developed a system based on NLP to
+identify signiﬁcant healthcare transcripts and provide avisual representation of the content found in textual
+data.
+2. The transformer models undergo pre-processing of the
+dataset and hyperparameter ﬁne-tuning. In order to
+provide qualitative evaluation, this paper visualizes
+and comprehend the most frequently used terms.
+3. The BERT pre-trained model and several cutting-edge
+ML-based textual categorization processes are demon-
+strated, together with baseline ﬁndings for each.4. The LSTM technique is preferred for text analysis of
+complex medical transcripts because it can capture
+long-term dependencies and handle sequential dataefﬁciently.
+5. As part of the work, a comparison of metrics between
+CNN, LSTM, BERT, and typical ML classiﬁers isperformed.
+The following is the structure of the paper. The research
+methodology is covered in Sect. 2along with the detailed
+discussion of ML classiﬁer and transformer models tech-
+niques. Section 3presents the ﬁndings and discussions,
+while Sect. 4concludes. The studies of some of the
+researchers for healthcare data analysis on the medical
+transcripts using ML classiﬁers and transformer approachesare shown in Table 1.
+2 Research methodology
+As part of the research methodology, pre-processing the
+input data is followed by training the data using ML
+classiﬁers, CNN, LSTM, and transformer model BERT.
+The training performance is evaluated, and hyperparame-ters are adjusted with parameters such as learning rate,
+batch size, and epochs. A comparative analysis of the
+Fig. 1 A novel foundation
+model paradigmNeural Computing and Applications (2025) 37:341–366 343
+123
+
+metrics of ML classiﬁers and CNN, LSTM, and BERT
+metrics is carried out. Testing and training validation are
+carried out in the model evaluation phase, which is fol-
+lowed by model deployment. Afterwards, analysis of the
+model predictions is completed, and ﬁnally interpretability
+and explainability of the output results are carried out.
+2.1 Dataset
+The dataset can be accessed via the internet domain [ 28].
+The extensive health-related transcription samples are
+included in this dataset.
+The total number of samples is 4998, and there are a
+total of ﬁve attributes, i.e. ‘description’, ‘medical_spe-
+ciality’, ‘sample_name’, ‘transcription’, and ‘keywords’. Inthis dataset, ‘medical_specialty’ is the target attribute.
+Using this dataset, SVM, RF, NB, decision tree (DT), and
+XGBoost ML classiﬁers are implemented along with CNN,BERT, and LSTM as shown in Fig. 2. A dataset is divided
+into training and testing sets after being pre-processed to
+remove outliers. A word tokenizes and stop words routinesfrom Natural Language Toolkit (NLTK) are implementedas part of pre-processing. In addition, words are changed to
+lowercase and punctuation is eliminated. The sequential
+padding is done followed with deﬁning of the LSTM and
+BERT architectures. In the architectures, layers like
+embedding layer, dense layers, etc., are deﬁned. After
+model training and evaluation, hyperparameter tuning isperformed which consists of ﬁne-tuning of learning rate,
+batch size, LSTM units, etc. The experimentations are
+performed on Jupyter Notebook 6.1.4 and MATLABR2022b. The sample dataset of medical transcription is
+shown in Table 2.
+2.2 ML classifiers
+As part of research methods, ML classiﬁers are important
+for text classiﬁcation from medical transcripts. When it
+comes to speciﬁed classes or categories, such disease
+diagnoses, symptoms, therapies, or patient demographics,ML classiﬁers can automatically classify medical tran-
+scripts. Because ML classiﬁers are scalable for research
+projects involving the processing of huge datasets, they caneffectively manage massive volumes of medicalTable 1 Studies performed by researchers on medical transcripts using different techniques
+References Techniques Medical transcript/dataset Metrics
+[16] N-gram feature representations Medical specialty labels, namely
+discharge summary,neurosurgery, and ENT0.93 macro F1 achieved on testing set using tuned
+RF and unigram feature vectors
+[17] Naı ¨ve Bayes (NB), random forest (RF),
+and support vector machine (SVM)Physician–patient communication
+transcriptsSVM performed better and accuracy achieved
+nearly to 0.90
+[18] NLP, ML, and DL Nepali transcript of Alzheimer’s
+diseaseNB was more successful. The model had an F1-
+score of 0.940 when using CountVectorizer
+[19] CovBERT, a pre-trained language
+model based on the BERT model to
+automate the literature review processCovid-19 An accuracy of 0.94 is achieved
+[20] DL-based NLP EHR Micro-F1 = 0.690, macro-AUC = 0.907
+[21] ClinicalBERT EHR An accuracy of 97.3 is achieved
+[22] ML and BERT Clinical notes BiLSTM achieved precision of 0.952, BERT
+achieved recall value of 0.785, F1 value is 0.811
+[23] NLP techniques Parkinson disease The classiﬁcation accuracy (%) ranged from 43 to
+94, sensitivity (%) ranged from 8 to 95,
+speciﬁcity (%) ranged from 3 to 100, AUC (%)
+ranged from 32 to 97
+[24] RF Colorectal cancer AUC of 0.938
+[25] DL Colorectal adenoma Speciﬁcity: 92.42% and Sensitivity: 77.25%
+[26] ML and text classiﬁcation approach A text classiﬁcation system is
+based on a set of biological
+featuresF-measure 90% above
+[27] Logistic regression (LR), RF, LSTM,
+and CNN-LSTM modelMedical errors are reduced
+through NLP-enabled diagnosison unstructured transcription
+reportsAn accuracy of 97.89% is achieved through CNN-
+LSTM model344 Neural Computing and Applications (2025) 37:341–366
+123
+
+transcripts. Medical text classiﬁcation can be accomplished
+with high accuracy by ML classiﬁers with the right training
+and optimization. For research ﬁndings and insights drawnfrom the classiﬁed data to be reliable, this accuracy is
+essential. ML models can provide insights into the reasons
+impacting classiﬁcation decisions, depending on the type ofclassiﬁer used. To improve the precision and efﬁcacy of
+medical text classiﬁcation, ML classiﬁers can be combined
+with other analytical methods, such as NLP for textpreparation or feature engineering.
+2.2.1 SVMSupport vector machines (SVM) represent an effective
+class of supervised learning algorithms that ﬁnd use inregression and classiﬁcation problems. Finding the ideal
+hyperplane in a high-dimensional space to optimally divide
+several classes is the basic concept of SVM. Given atraining dataset consisting of n data points
+fðx
+1;y1Þ;ðx2;y2Þ;... ... :;ðxn;ynÞgwhere xi2Rdare the
+feature vectors and yi2f /C0 1,1gare the corresponding class
+labels. For linearly separable data, linear SVM seeks to
+locate a hyperplane wTxþb¼0 that increases the margin,
+or support vectors of different classes, between the closestdata points. The objective of SVM is to maximize the
+margin while minimizing the classiﬁcation error. This can
+be formulated as the optimization problem shown in (1).min
+w;b1
+2wkk2þCXn
+i¼1ei;subject to yiwTxiþb/C0/C1
+/C211
+/C0ei;ei/C210; ð1Þ
+Here, wis the normal vector to the hyperplane, bis the
+bias term, eiare slack variables representing the margin
+violations, Cis a regularization parameter controlling the
+trade-off between maximizing the margin and minimizingthe error. To make predictions, given a new data point x,
+(2) is used to calculate the predicted class label y, where w
+andbare derived from the training process in (1).
+y¼signðw
+TxþbÞð 2Þ
+2.2.2 Decision tree
+A preferred approach for classiﬁcation and regression tasks
+is the decision tree. To make predictions for fresh datapoints, it divides the feature space into a hierarchical
+structure of decision rules based on the training data.
+Binary tree structures can be used to depict decision trees.Every internal node denotes a choice made using a feature,
+and every leaf or terminal node denotes the result, such as
+the class label in classiﬁcation or the numerical value inregression. The tree decides whether to partition the data at
+each internal node jaccording to a threshold tand selected
+feature X
+k. Usually, the splitting criterion seeks to
+Fig. 2 Research methodology adoptedNeural Computing and Applications (2025) 37:341–366 345
+123
+
+Table 2 Sample dataset
+Description Medical_specialty Sample_name Text Keywords
+A 23-year-old white female presents with
+complaint of allergiesAllergy/
+immunologyAllergic rhinitis SUBJECTIVE: This 23-year-old white female
+presents with complaint of allergies. She used tohave allergies when she lived in Seattle but she
+thinks they are worse here. In the past, she has
+tried Claritin, and Zyrtec. Both worked for shorttime but then seemed to lose effectiveness. Shehas used Allegra also. She used that last summer
+and she began using it again two weeks ago. It
+does not appear to be working very well. Shehas used over-the-counter sprays but no
+prescription nasal sprays. She does have asthma
+but does not require daily medication for thisand does not think it is ﬂaring up,MEDICATIONS.Allergy/immunology, allergic rhinitis, allergies,
+asthma, nasal sprays, rhinitis, nasal,erythematous, Allegra, sprays, allergic.
+Consult for laparoscopic gastric bypass Bariatrics Laparoscopic gastric
+bypass consult—2PAST MEDICAL HISTORY: He has difﬁculty
+climbing stairs, difﬁculty with airline seats,
+tying shoes, used to public seating, and liftingobjects off the ﬂoor. He exercises three times aweek at home and does cardio. He has difﬁculty
+walking two blocks or ﬁve ﬂights of stairs.
+Difﬁculty with snoring. He has muscle and jointpains including knee pain, back pain, foot and
+ankle pain, and swelling. He has
+gastroesophageal reﬂux disease.,PASTSURGICAL HISTORY: Includes reconstructivesurgery on his right hand 13 years ago, SOCIAL
+HISTORY: He is currently single. He has about
+ten drinks a year.Bariatrics, laparoscopic gastric bypass, weight
+loss programmes, gastric bypass, Atkin’s diet,
+weight watcher’s, body weight, laparoscopicgastric.
+Consult for laparoscopic gastric bypass Bariatrics Laparoscopic gastric
+bypass consult–1HISTORY OF PRESENT ILLNESS: I have seen
+ABC today. highest he was 358 pounds, at hislowest 260. He is pursuing surgical attempts of
+weight loss to feel good, get healthy, and begin
+to exercise again. He wants to be able toexercise and play volleyball. Physically, he is
+sluggish. He gets tired quickly. Hypertension
+and stroke, CURRENT MEDICATIONS:Include Diovan, Crestor, and Tricor, ideal bodyweight is 160 pounds. He is 184 pounds
+overweight. If he lost 70% of his excess body
+weight that would be 129 pounds and that wouldget him down to 215, REVIEW OF SYSTEMS:,Negative for head, neck, heart, lungs, GI, GU,
+orthopaedic, or skin.Bariatrics, laparoscopic gastric bypass, heart
+attacks, body weight, pulmonary embolism,potential complications, sleep study, weight
+loss, gastric bypass, anastomosis, loss, sleep,
+laparoscopic, gastric, bypass, heart, pounds,weight.346 Neural Computing and Applications (2025) 37:341–366
+123
+
+Table 2 (continued)
+Description Medical_specialty Sample_name Text Keywords
+2-D M-Mode. Doppler Cardiovascular/
+pulmonary2-D
+Echocardiogram—
+12-D M-MODE: 1. Left atrial enlargement with
+left atrial diameter of 4.7 cm, 2. Normal size
+right and left ventricle, 3. Normal LV systolic
+function with left ventricular ejection fraction of51%., 4. Normal LV diastolic function, 5. Nopericardial effusion, 6. Normal morphology of
+aortic valve, mitral valve, tricuspid valve, and
+pulmonary valve, 7. PA systolic pressure is36 mmHg, DOPPLER:, 1. Mild mitral andtricuspid regurgitation, 2. Trace aortic and
+pulmonary regurgitationCardiovascular/pulmonary, 2-d m-mode, Doppler,
+aortic valve, atrial enlargement, diastolic
+function, ejection fraction, mitral, mitral valve,
+pericardial effusion.
+2-D Echocardiogram Cardiovascular /
+pulmonary2-D
+Echocardiogram–21. The left ventricular cavity size and wall
+thickness appear normal. obliteration seen.There also appears to be increased left
+ventricular outﬂow tract gradient at the mid
+cavity level consistent with hyperdynamic leftventricular systolic function. There is abnormalleft ventricular relaxation pattern seen as well as
+elevated left atrial pressures seen by Doppler
+examination., 2. somewhat technically limitedand hence subtle abnormalities could be missedfrom the study.Cardiovascular/pulmonary, 2-d, Doppler,
+echocardiogram, annular, aortic root, aorticvalve, atrial, atrium, calciﬁcation, cavity,
+ejection fraction, mitral, obliteration, outﬂow.
+Morbid obesity. Laparoscopic antecolic
+antegastric Roux-en-Y gastric bypasswith EEA anastomosisBariatrics Laparoscopic gastric
+bypassPREOPERATIVE DIAGNOSIS: Morbid obesity,
+POSTOPERATIVE DIAGNOSIS: Morbidobesity.,PROCEDURE:, Laparoscopic antecolicantegastric Roux-en-Y gastric bypass with EEA
+anastomosis, ANAESTHESIA: General with
+endotracheal intubation., INDICATION FORlegs. Into place, and I then opened up my 15-mm port site and passed my EEA stapler. I
+passed that in the end of my Roux limb and had
+the spike come out antimesenteric. oesophagusand into the gastric pouch. Monocryl. Sponge,
+instrument, and needle counts were correct at
+the end of the case. The patient tolerated theprocedure well without any complications.Bariatrics, gastric bypass, EEA anastomosis,
+roux-en-y, antegastric, antecolic, morbidobesity, roux limb, gastric pouch, intubation,laparoscopic, bypass, roux, endotracheal,
+anastomosis, gastric.Neural Computing and Applications (2025) 37:341–366 347
+123
+
+Table 2 (continued)
+Description Medical_specialty Sample_name Text Keywords
+2-D Echocardiogram Cardiovascular/
+Pulmonary2-D
+Echocardiogram–
+32-D ECHOCARDIOGRAM, Multiple views of
+the heart and great vessels reveal normal
+intracardiac and great vessel relationships.
+Cardiac function is normal. There is nosigniﬁcant chamber enlargement orhypertrophy. There is no pericardial effusion or
+vegetations seen. Doppler interrogation,
+including colour ﬂow imaging, reveals systemicvenous return to the right atrium with normaltricuspid inﬂow. Pulmonary outﬂow is normal at
+the valve. Pulmonary venous return is to the left
+atrium. The interatrial septum is intact. Mitralinﬂow and ascending aorta ﬂow are normal. The
+aortic valve is trileaﬂet. The coronary arteries
+appear to be normal in their origins. The aorticarch is left-sided and patent with normaldescending aorta pulsatility.Cardiovascular/pulmonary, 2-d echocardiogram,
+cardiac function, Doppler, echocardiogram,
+multiple views, aortic valve, coronary arteries,
+descending aorta, great vessels, heart,hypertrophy, interatrial septum, intracardiac,pericardial effusion, tricuspid, vegetation,
+venous, pulmonary.
+Suction-assisted lipectomy—
+lipodystrophy of the abdomen and thighsBariatrics Lipectomy—
+abdomen/thighsPREOPERATIVE DIAGNOSIS: Lipodystrophy
+of the abdomen and thighs., POSTOPERATIVE
+DIAGNOSIS: Lipodystrophy of the abdomenand thighs., OPERATION: Suction-assistedlipectomy, ANAESTHESIA: General.,
+FINDINGS AND PROCEDURE: With the
+patient under satisfactory general endotrachealanaesthesia, the entire abdomen, ﬂanks,
+perineum, and thighs to the knees were prepped
+and draped circumferentially in sterile fashion.Bariatrics, lipodystrophy, ABD pads, suction-
+assisted lipectomy, abdomen, aspirate,
+lipectomy, perineum, steri-stripped, thighs,umbilicus, abdomen and thighs, abdomen/thighs.
+Echocardiogram and doppler Cardiovascular/
+Pulmonary2-D
+Echocardiogram–4DESCRIPTION: 1. Normal cardiac chambers
+size, 2. Normal left ventricular size, 3. NormalLV systolic function. Ejection fraction estimated
+around 60%, 4. Aortic valve seen with good
+motion, 5. Mitral valve seen with good motion,6. Tricuspid valve seen with good motion, 7. No
+pericardial effusion or intracardiac masses.
+DOPPLER: 1. Trace mitral regurgitation, 2.Trace tricuspid regurgitation, IMPRESSION: 1.Normal LV systolic function, 2. Ejection
+fraction estimated around 60%.Cardiovascular/pulmonary, ejection fraction, LV
+systolic function, cardiac chambers,regurgitation, tricuspid, normal lv systolic
+function, normal LV systolic, ejection fraction
+estimated, normal348 Neural Computing and Applications (2025) 37:341–366
+123
+
+Table 2 (continued)
+Description Medical_specialty Sample_name Text Keywords
+Morbid obesity. Laparoscopic Roux-en-Y
+gastric bypass, antecolic, antegastric
+with 25-mm EEA anastomosis,
+esophagogastroduodenoscopyBariatrics Laparoscopic gastric
+bypass—1PREOPERATIVE DIAGNOSIS: Morbid obesity,
+POSTOPERATIVE DIAGNOSIS: Morbid
+obesity, PROCEDURE: Laparoscopic Roux-en-
+Y gastric bypass, antecolic, antegastric with 25-mm EEA anastomosis,esophagogastroduodenoscopy,
+ANAESTHESIA:, General with endotracheal
+intubation, INDICATIONS FORPROCEDURE:, This is a 50-year-old male whohas been overweight for many years and has
+tried multiple different weight loss diets and
+programmes. The patient has now begun to havecomorbidities related to the obesity.Bariatrics, morbid obesity, roux-en-y, gastric
+bypass, antecolic, antegastric, anastomosis,
+esophagogastroduodenoscopy, EEA, Surgidac
+sutures, roux limb, port, stapler, laparoscopic,intubation.
+Normal left ventricle, moderate biatrial
+enlargement, and mild tricuspid
+regurgitation, but only mild increase inright heart pressuresCardiovascular/
+Pulmonary2-D doppler 2-D STUDY, 1. Mild aortic stenosis, widely
+calciﬁed, minimally restricted, 2. Mild left
+ventricular hypertrophy but normal systolicfunction, 3. Moderate biatrial enlargement, 4.Normal right ventricle, 5. Normal appearance of
+the tricuspid and mitral valves, 6. Normal left
+ventricle and left ventricular systolic function,DOPPLER, 1. There is 1 to 2 ?aortic
+regurgitation easily seen, but no aortic stenosis,
+2. Mild tricuspid regurgitation with only mild
+increase in right heart pressures, 30–35 mmHgmaximum, SUMMARY1. Normal left ventricle,
+2. Moderate biatrial enlargement, 3. Mild
+tricuspid regurgitation, but only mild increase inright heart pressures.Cardiovascular/pulmonary, 2-d study, Doppler,
+tricuspid regurgitation, heart pressures, stenosis,
+ventricular, heart, ventricle, tricuspid,regurgitation.Neural Computing and Applications (2025) 37:341–366 349
+123
+
+minimize the impurity for regression or maximize the
+information gain for classiﬁcation in the resulting child
+nodes. Let dpas the training data at node pand GI dpðÞbe
+the Gini impurity, i.e. the measure of node impurity at node
+p. For a split on feature Xkat threshold tanddleftanddright
+are the subsets of dp
+after the split and compute information gain as shown in
+(3) and then, choose the split with the highest information
+gain.
+Info gaindp;Xk;t/C0/C1
+¼GIdp/C0/C1
+/C0dleftjj
+dp/C12/C12/C12/C12GIdleftðÞ
+/C0dright/C12/C12/C12/C12
+dp/C12/C12/C12/C12GIdright/C0/C1
+ð3Þ
+In order to traverse the decision tree according to the
+feature values of Xto classify a new data point X/C3. After
+then, proceed with the decision-making process by com-
+paring features at each node until you reach a leaf node. Inthat leaf node, the majority class of training samples is the
+predicted class. As demonstrated in ( 4), the majority class
+is used to classify decision tree predictions, and asdemonstrated in ( 5), the average or another aggregate
+function is used for regression.
+by¼argmax
+cP
+i2leafðX/C3Þ1ðyi¼cÞ ð4Þ
+by¼1
+dleafðX/C3Þ/C12/C12/C12/C12/C12/C12X
+i2leafðX/C3Þyi ð5Þ
+2.2.3 Random forest
+A robust ML approach called random forest works by
+building several decision trees during training and pro-
+ducing the mode, also known as classiﬁcation, or the
+average prediction, also known as regression, of the indi-vidual trees. Every tree in the random forest is a structure
+akin to a ﬂowchart, with nodes standing in for various
+characteristics or traits. The decision criteria based on thesefeatures are represented by edges. In classiﬁcation, leaf
+nodes stand for the results, such as class labels, while in
+regression, they represent numerical values. The funda-mental principle of random forest is ensemble learning,
+which combines several decision tree models to increase
+robustness and performance. Every tree in the forest casts avote for the class that it believes to be the most popular
+among all the trees in the forest. A majority vote deter-
+mines the ﬁnal projection. The average of each individualtree’s predictions is the ﬁnal prediction for regression
+problems.
+LetX¼ðX1;X2;... ;XpÞbe the feature vector for each
+training example. For a classiﬁcation problem with K
+classes, the training data consists of pairs ðX
+i;yiÞ;where yiis the class label for Xi. RF performs prediction for a new
+input X/C3, it aggregates the predictions from each individual
+tree. For classiﬁcation, by/C3¼mode ðby1/C3;by2/C3;... ;cyT/C3Þ,
+where byt/C3is the prediction of the tth tree and for regression,
+by/C3¼1
+TPT
+t¼1byt/C3, where byt/C3is the prediction of the tth tree
+andTis the total number of trees.
+2.2.4 Naı ¨ve Bayes
+For classiﬁcation tasks, Naive Bayes is a well-liked prob-
+abilistic ML technique that relies on Bayes’ theorem. The
+Bayes theorem offers a method for updating a hypothesis’s
+probability in accordance with current information. It is
+expressed in Eq. ( 6).
+pðyjxÞ¼pðxjyÞ/C3pðyÞ
+pðxÞð6Þ
+where pðyjxÞis the posterior probability of class ygiven
+predictor x.PðxjyÞis the likelihood of predictor xgiven
+class y.I n( 6),PðyÞis the prior probability of class yand
+PðxÞis the probability of predictor x. The Bayes theorem is
+used in classiﬁcation to predict the class ygiven the pre-
+dictor variables x¼ðx1;x2;... ;xnÞ, assuming that the
+predictors are conditionally independent given the class y.
+This leads to NB classiﬁer as shown in ( 7).
+pðyjx1;x2;... ;xnÞ¼pðx1;x2;... ;xnjyÞ/C3pðyÞ
+pðx1;x2;... ;xnÞð7Þ
+Given the naive notion of independence in ( 8).
+pðx1;x2;... ;xnjyÞ¼pðx1jyÞ/C3pðx2jyÞ/C3;.../C3pðxnjyÞð 8Þ
+To predict the class label yfor a new instance
+x¼ðx1;x2;... ;xnÞ, a predicted class will be.
+predclass¼arg max pðyÞ/C3Yn
+i¼1pðxijyÞ"#
+; ð9Þ
+where pðyÞis the prior probability of class yandpðxijyÞ
+is the likelihood of predictor xigiven class y.
+2.2.5 XGBoost
+The gradient boosting framework serves as the foundation
+for XGBoost, also known as Extreme Gradient Boosting.
+Each new decision tree model in gradient boosting is
+trained to address errors caused by the ensemble of pre-vious models. Fitting the new model to the present
+ensemble’s residual errors accomplishes this. It is the
+ensembling technique, in which a residual is connected toan initial model M
+initial that is deﬁned to forecast the target
+variable xand is associated with a residual x/C0Ml. A new
+model y1is ﬁt to the residuals and Minitial;y1are com-
+bined together to give M1, the boosted version of350 Neural Computing and Applications (2025) 37:341–366
+123
+
+Minitial.Compared to Minitial, the mean squared error from
+M1will be lower as shown in ( 10).
+M1xðÞ\/C0Minitial xðÞþ y1xðÞ ð 10Þ
+Forniterations, or until the remaining parameters have
+been minimized to as far as possible, we could model after
+the residuals of M1and develop a new model M2,a s
+indicated in ( 11) in order to enhance the performance of
+M1. Base learners for XGBoost are decision trees. To
+correct the errors of the earlier trees, each one is built in
+turn.
+MnðxÞ\/C0MnðxÞþynðxÞð 11Þ
+A loss function and a regularization term make up the
+target function that XGBoost maximizes. As demonstrated
+by Eq. ( 12), the objective function is iteratively improved
+via gradient descent. Here, hrepresents the model param-
+eters, the loss function lfin this case quantiﬁes the variance
+between the predicted values of bxiand actual xivalues. The
+regularization term Xprevents overﬁtting by lowering the
+model’s dimensionality. The components of decision trees
+are represented by Mkin (12).
+h¼Xn
+i¼1lf x i;^xiðÞ þXK
+k¼1XðMkÞð 12Þ2.3 Convolutional neural network
+CNN is a useful tool for processing sequential data,
+including medical text, in complex medical transcript
+analysis. The embedding layers, convolutional layers,pooling layers, and dense layers of the CNN model are
+essential for acquiring the features required for analysis.
+These are mathematical models that are inspired by thestructure and operation of human cognitive systems and are
+utilized in AI and ML. They are made up of layered net-
+works of connected nodes. Every node processes its inputusing a particular computation before sending the outcome
+to the next layer. Each neuron jin a neural network layer l
+takes inputs from neurons in the previous layer l/C01. Let z
+l
+j
+represent the weighted sum of inputs to neuron jin layer l.
+The output al
+jof neuron jin layer lis obtained by applying
+an activation function ftozl
+jshown in Eqs. ( 13) and ( 14).
+zl
+j¼Xnl/C01
+k¼1wl
+jkal/C01
+kþbl
+j ð13Þ
+al
+j¼fðzl
+jÞð 14Þ
+wl
+jkare the weights connecting neuron kin layer l/C01t o
+neuron jin layer l,bl
+jis the bias term for neuron jin layer l;
+al/C01
+kis the output of neuron kin layer l/C01;nl/C01is the
+number of neurons in layer l/C01. The activation function f
+introduces non-linearity into the network, enabling it to
+Fig. 3 CNN architecture for analysing medical transcriptsNeural Computing and Applications (2025) 37:341–366 351
+123
+
+learn complex patterns. The common activation functions
+include sigmoid
+ðrÞ;The common activation functions ;ReLU
+(Rectiﬁed Linear Unit), and softmax for output layer in
+classiﬁcation tasks. One important algorithm for trainingneural networks is backpropagation. It entails calculating
+the loss function’s gradient in relation to the network’s
+weights and biases. In order to minimize the loss function,the network is trained by feeding it input data and itera-
+tively adjusting the weights and biases using back propa-
+gation. The CNN architecture for analysing the complexmedical transcripts applied in the study is shown in Fig. 3.2.4 BERT implementation
+BERT keyword analysis is performed for the proposed
+work, and it entails a collection of textual and audiovisualresources for any kind of complex transcript. To identify
+the complexity of a transcript, a transformer library for
+BERT is being used to help capture the meaning and sig-niﬁcance of words in a particular context. The transformer
+architecture, a kind of NN architecture intended for
+effectively processing sequential input, is the core ofBERT. Bidirectional context awareness during pre-training
+is what sets BERT apart. It considers all possible meanings
+of a word by examining the left and right context in every
+layer of the neural network, in contrast to previous models
+that processed language input in a left-to-right or right-to-
+Fig. 4 Classifying the complex medical transcripts using BERT
+Fig. 5 LSTM architecture of text classiﬁcation of the medical transcript352 Neural Computing and Applications (2025) 37:341–366
+123
+
+left fashion. This two-way method aids BERT in capturing
+complicated linguistic linkages and interdependence [ 29].
+Multihead attention and scaled dot-product attention are
+the two categories of the transformer model equations. Inthe scaled dot-product attention, the attention mechanism
+in the transformer is deﬁned by the following Eq. ( 15).Atn
+score Qry;Key ;Val/C0/C1
+¼softmaxQryKeyt
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃdim kp/C18/C19
+ð15Þ
+and the attention output is shown as (16).
+Atn output Qry;Key ;val/C0/C1
+:Val ð16Þ
+where Atn score is the attention score, Qry;Key ;Val are the
+query, key, value matrices, respectively, and dim kis the
+Fig. 6 Word ranking for the attributes atranscription, bmedical specialty, cdescription, dsample name, and ekeywordsNeural Computing and Applications (2025) 37:341–366 353
+123
+
+Fig. 6 continued354 Neural Computing and Applications (2025) 37:341–366
+123
+
+dimension of the key vectors. In the multihead attention,
+Eqs. ( 17) and ( 18) are as below:e ¨
+MHAtn Qry;Key ;Val/C0/C1
+¼Concat H1;... ... Hn ðÞ Wm ð17Þ
+where
+Hi¼Atn QryWQryi;KeyWKeyi;ValW Vali/C16/C17
+ð18ÞIn equation above, MHAtn is the multihead attention,
+Wm is the weight matric. In the equa-
+tion,WQryi;KeyWKeyi ;ValW Vali ;Wmparameters are ones
+that the transformer model learns during training. The
+linear conversions that translate the input data into a
+higher-dimensional space where the self-attention
+Fig. 7 Frequency distribution of a ‘transcription’ attribute in a dataset
+Fig. 8 Plot of distribution of sentence length in medical transcriptsNeural Computing and Applications (2025) 37:341–366 355
+123
+
+mechanism can function properly are carried out by these
+weight matrices. To optimize the model’s performance on
+the given task, the values of these matrices are adjusted
+during the training phase. The masked language model(MLM) objective is represented by BERT-speciﬁc equa-
+tions, wherein BERT learns to anticipate masked words
+within a phrase during pre-training. Given an inputsequence S, maximizing the likelihood of the masked -
+words ( M
+wordsÞis the objective in (19).
+prob MwordsjS ðÞ ¼pn
+i¼1prob tijcontext tiðÞ ðÞ ð19Þ
+In equation, nis the number of tokens tin the sequence
+Sandtirepresents the ithtoken in the sequence. Addi-
+tionally, BERT is trained to predict whether one statement
+will come after another. During pre-training, this objective
+Fig. 9 Medical speciality keyword distribution
+Fig. 10 Plot of distribution of
+compound sentiment scores in a
+medical transcript356 Neural Computing and Applications (2025) 37:341–366
+123
+
+is employed in addition to the MLM goal. Given two
+sentences Xand Y, the objective is to maximize the
+probability of Ygiven Xas shown in ( 20).
+probðNsentence jX;YÞð 20Þ
+In equation, Nsentence is the next sentence probability.
+The study methodology depicted in Fig. 4involves loading
+and applying a pre-trained BERT model and tokenizer on a
+dataset of complex medical transcripts.
+The transcripts are further tokenized and encoded using
+BERT. After obtaining the transcripts’ BERT embeddings,keywords are retrieved using the embeddings. The average
+pooling of BERT embeddings for every transcript leads to
+the identiﬁcation of the signiﬁcant keywords using
+CountVectorizer. Following the selection of the top key-words based on the highest BERT embedding values, each
+transcript’s extracted keywords is displayed.
+2.5 LSTM
+An architecture of recurrent neural networks (RNNs)
+known as long short-term memory, or LSTM for short,
+Fig. 11 Sentiment score obtained of amedical specialty, and bsample name attributeNeural Computing and Applications (2025) 37:341–366 357
+123
+
+developed to address the shortcomings of conventional
+RNNs in the long-term dependency learning process [ 30].
+Long data sequences present an issue for a standard RNNsince information must be transmitted from one phase of
+the network to the next. Training over extended sequences
+suffers by the gradients’ tendency to either disappear, i.e.become extremely small or explode, i.e. become extremely
+huge.
+The input gate, forget gate, and output gate are the three
+gating mechanisms that LSTM networks employ to over-
+come this problem. Additionally, a memory cell is inclu-
+ded. The information that enters and exits the memory cellis managed by these gates, which enables the LSTM to
+gradually recall or forget certain pieces of information. The
+amount of new data that should be saved in the memorycell is decided by the input gate whereas which data from
+the memory cell should be erased is determined by the
+forget gate. The output gate controls the amount of mem-ory cell content that is utilized at each time step to produce
+the LSTM’s output. The steps followed by an LSTM model
+for text classiﬁcation of the medical data in respect of the
+proposed work are shown in Fig. 5.
+The memory cell Mem
+cellis the core of an LSTM that
+spans through the whole network. The information is per-
+sistently stored in the memory cell and can be carried over
+to subsequent time steps. The amount of new input thatshould be added to the memory cell is speciﬁed by the
+input gate I
+gate. After accounting for the past hidden state
+hidden t/C01and the current input current input, it creates a
+vector inputtbetween 0 and 1, signifying the percentage of
+each component of the new input that needs to be stored in
+the memory cell. The memory cell’s forget gate Fgate
+determines what data should be removed. The current input
+current input and the prior hidden state hidden t/C01are con-
+sidered, and a vector forgettbetween 0 and 1 is created,
+indicating the percentage of each memory cell componentthat should be forgotten. Output gate O
+gatecontrols the
+amount of memory cell content that is utilized at each time
+step to generate the LSTM’s output. It considers the hiddenstate hidden
+t/C01and the current input current inputto generatea vector outputtbetween 0 and 1, which represents the
+percentage of each memory cell component that should go
+towards the output. The crucial component of this networkis updating the memory cell. The memory cell is updated
+using Eq. ( 21) after the input and forget gates have been
+calculated.
+Mem
+cell¼Fgate :Mem cell/C01
+þinputt:tanhðWeightc:hidden t/C01;current input/C2/C3
+þbias cÞ
+ð21Þ
+Here, Weightcand bias care weights and biases speciﬁc
+to the memory cell, and tan his the hyperbolic tangent
+function. The output of the LSTM at each time step tstepis
+computed as follows in ( 22) and tan his presented in order
+to account for non-linearity.
+tstep¼Ogate :tanhðMem cellÞð 22Þ
+3 Results and discussions
+Tokenization is used to capture signiﬁcant concepts after
+medical-speciﬁc stop words have been ﬁltered away tohighlight more meaningful terms. Words are reduced to
+their base forms by using lemmatization or stemming after
+these stages. Incorporating comparable phrases like diseaseand diseases into a single term can be facilitated by this.
+Figure 6a displays the top 20 words for a ‘transcription’
+attribute, and Fig. 6b displays the top 20 words for a
+‘medical_specialty’ attribute. It facilitates the visual
+exploration and comprehension of textual data by empha-
+sizing the most important phrases.
+Figure 7shows the frequency distribution of a ‘tran-
+scription’ attribute in a dataset. Using a technique known
+as vectorization, further term frequency (TF)-inverse doc-ument frequency (IDF) is accomplished. In this case, text
+data can be processed by ML algorithms by converting a
+set of text documents into numerical vectors. tf ðw;dÞ
+represents the frequency of a word ‘ w’ in a document ‘ d’. ItTable 3 Metrics of ML classiﬁers
+SVM Naı ¨ve Bayes Random forest
+Precision Recall F1-score Accuracy Precision Recall F1-score Accuracy Precision Recall F1-score Accuracy
+0.68 0.65 0.64 0.65 0.70 0.61 0.64 0.61 0.66 0.57 0.60 0.60
+Decision tree XGBoost
+Precision Recall F1-score Accuracy Precision Recall f1-score Accuracy
+0.75 0.60 0.67 0.60 0.67 0.59 0.61 0.61358 Neural Computing and Applications (2025) 37:341–366
+123
+
+is calculated as the ratio of the number of times the word
+appears in the document to the total number of words in the
+document. IDF( w,D) calculates a word’s weight ‘ w’
+throughout the document ‘ D’ . It is computed by dividing
+the total number of documents in the sample by the number
+of documents that contain the phrase. Therefore, tf-idf
+score is represented as ( 23).
+tf/C0IDF w;d;D ðÞ ¼ tfw;dðÞ /C3 IDF w;DðÞ ð 23Þ
+The distribution of the medical transcript sentence
+length in the sample dataset is shown in Fig. 8whereas the
+medical speciality keywords distribution is shown in
+Fig. 9.
+The distribution of sentence lengths in the medical
+transcripts provides a summary of the average length of the
+sentences. Analysing the average sentence length in the
+dataset can be helped by this information. Longer phrasesmay be indicative of more intricate terms in medicine or
+thorough explanations. Conversely, shorter sentences may
+convey information that is clearer or more concise.Determining the text data’s complexity can be accom-
+plished by distribution analysis. Tokenization and padding
+are two examples of data preparation procedures that canbeneﬁt from an understanding of phrase length distribution.
+It assists in determining the maximum sequence length for
+padding sequences in order to ensure consistent input datafor LSTM model. To comprehend the attitudes stated by
+patients or healthcare practitioners regarding particular
+medical conditions, treatments, or interactions, sentimentanalysis is demonstrated in Fig. 10on a dataset of medical
+transcripts. Positive, negative, and neutral sentiment anal-
+ysis results can offer insightful information about theemotional content of text data and point out areas of
+pleasure or stress in healthcare encounters.
+Figure 11a and b displays the sentiment score for one of
+the dataset’s medical specialization attributes. Scores
+nearer ‘ -1’ signify a more negative state of mind,
+whereas scores around ‘0’ suggest a neutral sentiment andcloser to ‘1’ indicate a stronger positive sentiment. The
+information that is obtained is useful and can shed light on
+the general opinions that are stated in the transcripts.
+Table 3displays the outcomes of using the ML classi-
+ﬁers mentioned above. The ﬁndings demonstrate that,
+compared to other classiﬁers, the BERT and LSTM haveperformed well in analysing text from medical transcripts
+in a dataset. Table 4shows the simulation metrics used for
+the proposed LSTM and BERT model. From Table 3,i ti s
+derived that the accuracy achieved by SVM is 0.65 whereas
+NB achieved an accuracy of 0.61.
+The results show that LSTM is more effective than
+BERT in managing the sequential nature of medical tran-
+scripts, outperforming BERT in important performance
+parameters like accuracy, precision, recall, and F1-score.Table 4 Simulation metrics of transformer and LSTM, CNN models
+Model Precision Recall F1-
+scoreAccuracy Encoding
+schemeOptimizer Epochs Activation
+functionClasses Sequence
+lengthBatch
+sizeVocabulary
+size
+BERT 0.70 0.68 0.67 0.68 Word
+embeddingAdamW
+Learning rate = 5e -510 GELU (Gaussian
+Error LinearUnit)Multiclass 512 32 10,000
+LSTM 0.87 0.93 0.90 0.94 Word
+embeddingAdamLearni ng rate = 0.001 10 Tanh Multiclass 1000 32 10,000
+CNN 0.68 0.65 0.65 0.66 Word
+embeddingAdam Learning rate = 0.001 10 ReLU Multiclass 500 32 10,000Neural Computing and Applications (2025) 37:341–366 359
+123
+
+BERT, however, has unique beneﬁts that make it a
+worthwhile substitute in some situations, even though
+LSTM performs better on these criteria. The tasks needingdeep contextual understanding beneﬁt greatly from
+BERT’s transformer design, which offers a powerful
+capacity to capture bidirectional context, understand com-plicated language patterns, and exploit pre-trained knowl-
+edge from huge text corpora. Furthermore, and this is a
+major advantage in situations, BERT’s transfer learningcapabilities let it to adapt to new jobs with less data
+efﬁciently.
+The training process of an LSTM network is depicted in
+Fig. 12and usually entails running several epochs so that
+the model can learn from the data over several passes. The
+model modiﬁes its parameters as the number of epochsincreases in order to reduce training loss and enhance task
+performance.
+Fig. 12 Training progression of an LSTM model over the epoch values
+Fig. 13 Accuracy of classiﬁers on medical transcription dataset360 Neural Computing and Applications (2025) 37:341–366
+123
+
+A visual representation of the ML classiﬁer metrics on a
+medical transcript is shown in Fig. 13.
+The training progress, i.e. loss and accuracy, over
+epochs achieved by the pre-trained BERT model is shown
+in Fig. 14.
+During the training procedure, loss is computed on the
+training dataset in Fig. 15. It shows how effectively the
+training set of data is being ﬁtted by the model. The model
+generates predictions, compares them to the actual values,
+and determines the loss for each training iteration, orepoch. Reducing this loss during training indicates that the
+model is becoming more adapted at predicting the training
+set. This is the loss that was determined during trainingusing a different validation dataset. The validation dataset
+is intended to assess the model’s performance onunobserved data; it is not utilized for training. It facilitates
+tracking the model’s ability to generalize to fresh, untesteddata. The training loss decreased quickly in the beginning
+and then gradually to become steady when the epoch was
+increased, as Fig. 15illustrates.
+Figure 16displays the ROC curve for transformer
+models and ML classiﬁers. The efﬁcacy of an approach to
+classiﬁcation is displayed at all classiﬁcation levels via thereceiver operating characteristics (ROC) curve. The curve
+indicates the degree to which the model can discriminate
+between classes. The trade-off between the true positiverate and the false positive rate across various threshold
+values is represented graphically by the ROC curve. The
+graphs show how well each classiﬁer performed in differ-entiating between the various classes found in the medical
+transcripts. A higher score is indicated by an increased area
+under the curve (AUC). Every curve represents a distinctmachine learning classiﬁer, showcasing the classiﬁcation
+accuracy performance of each model. The classiﬁer per-
+forms better the closer the curve is near the upper-leftcorner. The visual representation makes it possible to
+compare classiﬁers directly, which aids in determining
+which model offers the best accurate classiﬁcation of themedical transcripts. For this reason, classiﬁers with higher
+AUC values are considered to be more efﬁcient. The ROC
+analysis aids in the selection of the most appropriate modelfor use in real-world medical situations, ensuring precise
+and trustworthy classiﬁcations of intricate medical data.
+Fig. 14 Training progression of the pre-trained model on different epochs
+Fig. 15 Training and validation loss of the modelNeural Computing and Applications (2025) 37:341–366 361
+123
+
+In binary and multiclass classiﬁcation problems, preci-
+sion is a statistic that is used to assess the percentage of
+properly predicted positive cases out of all anticipated
+positive cases. It assesses how well the model avoidsproducing false positive results. It is deﬁned in Eq. ( 24).
+precision ¼tp
+tp + fpð24Þ
+tp means true positive is number of cases that the model
+accurately predicted to be positive whereas fp is falsepositive is the number of cases where the modelmispredicted something as positive when it was actually
+negative. The frequency with which a ML model generatesaccurate predictions is known as its accuracy. It is deter-
+mined by dividing the total number of predictions (Tot
+PÞ
+the model makes by the number of correct predictions(N
+Cp).
+Accuracy ¼NCP
+Tot P/C3100% ð25Þ
+Recall value is calculated by dividing the number of true
+positives by the number of true positives (tp and false
+Fig. 16 ROC curve area of aSVM, bRF,cNB,dDT,eXGBoost, fBERT, and gLSTM362 Neural Computing and Applications (2025) 37:341–366
+123
+
+Fig. 16 continuedNeural Computing and Applications (2025) 37:341–366 363
+123
+
+negatives ðfnÞas shown in ( 26). F1 metric correctly indi-
+cates the reliability of a model. It is shown as ( 27).
+recall ¼tp
+tpþfnð26Þ
+F1-score ¼2/C3precision /C3recall
+precision þrecallð27Þ
+The comparative metrics of some of the researchers
+considering different ML techniques and dataset to pro-posed work is summarized in Table 5.4 Conclusion
+Using conﬂuence of technologies like AI, cloud computing,
+IoT, and others, a unique foundation model is offered in
+this study to enhance traditional software as a part of ﬁrst
+phase. ML classiﬁers are implemented on complex medicaltranscription dataset to analyse the frequency distribution
+of the transcription, word cloud, and sentiment analysis. A
+pre-trained network based on BERT and LSTM is adjustedusing training parameters to perform text classiﬁcation as
+part of an AI-based application. This study investigated
+models for medical text classiﬁcation, CNN, an RNN-based model called LSTM, and a transformer-based model
+Fig. 16 continued364 Neural Computing and Applications (2025) 37:341–366
+123
+
+called BERT. The results show that LSTM performs better
+than BERT in important performance metrics like recall,accuracy, precision, and F1-score, indicating that it can
+handle the sequential nature of medical transcripts. A
+transformer-based models are probably going to performbetter on complicated medical transcription datasets than
+conventional ML classiﬁers. These models perform better
+and achieve higher accuracy in tasks like medical specialty
+categorization as they are able to capture complex semantic
+linkages and context in the text. Traditional ML classiﬁersare still useful in situations with little data or computational
+resources, or when interpretability is a top concern. This
+work offers fresh perspectives on the use of transformermodels and ML classiﬁers for medical text classiﬁcation.
+Eventually, the research ﬁndings demonstrate that the
+suggested work performs better than ML-based methods.
+Future studies could still face challenges and prospects,
+though. First and foremost, the suggested task depends on
+the nature and quantity of the training data. An inadequateamount of noisy training data could have a detrimental
+effect on performance. We can investigate the value of
+domain-driven pre-training for additional NLP tasks in thefuture and apply additional transformer models to the
+suggested work to expand it even further.Funding This research has no funding by any organization or
+individual.
+Data availability The datasets used and/or analysed during the current
+study are available from the corresponding author on reasonable
+request.
+Declarations
+Conflict of interest The author declare that there is no conflict of
+interest regarding the publication of this paper.
+Ethical approval This article does not contain any studies with human
+subjects and/or animals performed by any of the author.
+Informed consent This article does not contain any studies with
+human participants.
+References
+1. Litjens G, Kooi T, Bejnordi BE, Setio AAA, Ciompi F,
+Ghafoorian M, Sa ´nchez CI (2017) A survey on deep learning in
+medical image analysis. Med Image Anal 42:60–88
+2. Shin HC, Roth HR, Gao M, Lu L, Xu Z, Nogues I, Summers RM
+(2016) Deep convolutional neural networks for computer-aided
+detection: CNN architectures, dataset characteristics and transferlearning. IEEE Trans Med Imaging 35(5):1285–1298Table 5 Comparative measures between the proposed medical transcription work to other studies
+References Dataset with no. of instances Department ML techniques Metrics
+[19] Scientiﬁc dataset of
+biomedical articlesCOVID -19 CovBERT 0.94 accuracy achieved
+[20] 3504 instances of EHR Clinical notes
+from EHRDL-based NLP micro-F1 = 0.690, macro-AUC = 0.907
+[22] 140,000 instances Medical notes BiLSTM, BERT BiLSTM achieved precision of 0.952, BERT
+achieved recall value of 0.785, F1 value is
+0.811
+[31] 554,661 instances and data
+from University of
+Washington (USA)Radiology Logistic Regression 0.770 AUC ROC
+[32] Data taken from multiple
+hospitals of SingaporePrimary care XGBoost 0.832 AUC ROC
+[33] 110,527 instances and data
+from public health service of
+BrazilPrimary care Decision Tree 0.8962 AUC ROC
+[34] 101,534 instances from
+paediatric hospital of SaudiArabiaPaediatrics Decision Tree 0.8962 AUC ROC
+[35] 110,527 instances of public
+health service of BrazilPrimary care Decision Tree 0.95 accuracy achieved
+[36] 1,011,897 instances of NHS
+Wales InformaticsService(UK)Many Specialities LightGBM 0.4 to 0.61 F1-score
+Proposed
+work4998 instances of MTSamples
+datasetMedical
+transcription of
+many specialtiesSVM, Ensemblers,
+Naı¨ve Bayes, CNN,
+BERT, LSTMLSTM achieved an accuracy of 94% with a
+precision of 87%, recall value is 93%, and F1-
+Score of 90%Neural Computing and Applications (2025) 37:341–366 365
+123
+
+3. Peng Y, Yan S, Lu Z (2019) Transfer learning in biomedical
+natural language processing: an evaluation of BERT and ELMo
+on ten benchmarking datasets. arXiv preprint arXiv:1906.05474 .
+4. Attia ZI, Harmon DM, Behr ER, Friedman PA (2021) Applica-
+tion of artiﬁcial intelligence to the electrocardiogram. Eur Heart J
+42(46):4717–4730
+5. Hinton GE, Salakhutdinov RR (2006) Reducing the dimension-
+ality of data with neural networks. Science 313(5786):504–507
+6. Guleria P, Sood M (2022) Artiﬁcial intelligence and machine
+learning for the healthcare sector: performing predictions andmetrics evaluation of ML classiﬁers on a diabetic diseases dataset. In: Cognitive and soft computing techniques for the analysis
+of healthcare data, pp 1–28, Academic Press
+7. Esteva A, Kuprel B, Novoa RA, Ko J, Swetter SM, Blau HM,
+Thrun S (2017) Dermatologist-level classiﬁcation of skin cancerwith deep neural networks. Nature 542(7639):115–118
+8. Rajpurkar P, Irvin J, Zhu K, Yang B, Mehta H, Duan T, Ng AY
+(2017) Chexnet: radiologist-level pneumonia detection on chestX-rays with deep learning. arXiv preprint arXiv:1711.05225 .
+9. Miotto R, Li L, Kidd BA, Dudley JT (2016) Deep patient: an
+unsupervised representation to predict the future of patients fromthe electronic health records. Sci Rep 6(1):1–10
+10. Liang Z, Zhang G, Huang JX, Hu QV (2014) Deep learning for
+healthcare decision making with EMRs. In: 2014 IEEE interna-
+tional conference on bioinformatics and biomedicine (BIBM),pp 556–559
+11. Mridha MF, Keya AJ, Hamid MA, Monowar MM, Rahman MS
+(2021) A comprehensive review on fake news detection with
+deep learning. IEEE Access 9:156151–156170
+12. Guleria P (2024) Blending Shapley values for feature ranking in
+machine learning: an analysis on educational data. Neural Comp
+Appl, pp 1–25
+13. Bangyal WH, Qasim R, Rehman NU, Ahmad Z, Dar H, Rukhsar
+L, Ahmad J (2021) Detection of fake news text classiﬁcation on
+Covid-19 using deep learning approaches. Comput Math Methods
+Med 1:5514220
+14. Kurasinski L, Mihailescu RC (2020) Towards machine learning
+explainability in text classiﬁcation for fake news detection. In:
+2020 19th IEEE international conference on machine learning
+and applications (ICMLA), pp 775–781
+15. Mesquita CT, Oliveira A, Seixas FL, Paes A (2020) Infodemia,
+fake news and medicine: science and the quest for truth. Int J
+Cardiov Sci 33:203–205
+16. Win LK, Hoon GK (2022) Text classiﬁcation of medical tran-
+scriptions using n-gram machine learning approach. In: 2022
+IEEE international conference on artiﬁcial intelligence in engi-
+neering and technology (IICAIET), pp 1–6
+17. Park G, Rayz JT, Shields CG (2021) Towards the automatic
+coding of medical transcripts to improve patient-centered com-
+munication. arXiv preprint arXiv:2109.10514 .
+18. Adhikari S, Thapa S, Naseem U, Singh P, Huo H, Bharathy G,
+Prasad M (2022) Exploiting linguistic information from Nepalitranscripts for early detection of Alzheimer’s disease using nat-
+ural language processing and machine learning techniques. Int J
+Hum Comput Stud 160:102761
+19. Khadhraoui M, Bellaaj H, Ammar MB, Hamam H, Jmaiel M
+(2022) Survey of BERT-base models for scientiﬁc text classiﬁ-
+cation: COVID-19 case study. Appl Sci 12(6):2891
+20. Han S, Zhang RF, Shi L, Richie R, Liu H, Tseng A, Tsui FR
+(2022) Classifying social determinants of health from unstruc-
+tured electronic health records using deep learning-based natural
+language processing. J Biomed Inform 127:103984
+21. Goodrum H, Roberts K, Bernstam EV (2020) Automatic classi-
+ﬁcation of scanned electronic health record documents. Int J Med
+Inform 144:10430222. Feder A, Vainstein D, Rosenfeld R, Hartman T, Hassidim A,
+Matias Y (2020) Active deep learning to detect demographic
+traits in free-form clinical notes. J Biomed Inform 107:103436
+23. Palmirotta C, Aresta S, Battista P, Tagliente S, Lagravinese G,
+Mongelli D, Salvatore C (2024) Unveiling the diagnostic poten-
+tial of linguistic markers in identifying individuals with Parkin-son’s disease through artiﬁcial intelligence: a systematic review.Brain Sci 14(2):137
+24. Takamatsu M, Yamamoto N, Kawachi H, Chino A, Saito S, Ueno
+M, Takeuchi K (2019) Prediction of early colorectal cancermetastasis by machine learning using digital slide images.Comput Methods Programs Biomed 178:155–161
+25. Choi SJ, Kim ES, Choi K (2021) Prediction of the histology of
+colorectal neoplasm in white light colonoscopic images usingdeep learning algorithms. Sci Rep 11:5311
+26. Yang H, Nenadic G, Keane JA (2008) Identiﬁcation of tran-
+scription factor contexts in literature using machine learning
+approaches. BMC Bioinform 9:1–11
+27. Maniar K, Haque S, Ramzan K (2022) Improving clinical efﬁ-
+ciency and reducing medical errors through NLP-enabled diag-
+nosis of health conditions from transcription reports. arXivpreprint arXiv:2206.13516
+28.https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions
+29. Vaswani A, Shazeer N, Parmar N, Uszkoreit J, Jones L, Gomez
+AN, Polosukhin I (2017) Attention is all you need. Adv NeuralInform Process Syst, 30
+30. Hochreiter S, Schmidhuber J (1997) Long short-term memory.
+Neural Comput 9(8):1735–1780
+31. Mieloszyk RJ, Rosenbaum JI, Bhargava P, Hall CS (2017) Pre-
+dictive modeling to identify scheduled radiology appointments
+resulting in non-attendance in a hospital setting. In: 2017 39th
+annual international conference of the IEEE engineering inmedicine and biology society (EMBC), pp 2618–2621
+32. Lee G, Wang S, Dipuro F, Hou J, Grover P, Low LL, Loke CY
+(2017) Leveraging on predictive analytics to manage clinic no
+show and improve accessibility of care. In: 2017 internationalconference on data science and advanced analytics (DSAA),pp 429–438
+33. Praveena MA, Krupa JS, SaiPreethi S (2019) Statistical analysis
+of medical appointments using decision tree. In 2019 ﬁfth inter-national conference on science technology engineering andmathematics (ICONSTEM), vol 1, pp 59–64
+34. Moharram A, Altamimi S, Alshammari R (2021) Data analytics
+and predictive modeling for appointments no-show at a tertiarycare hospital. In: Proceedings of the 2021 1st international con-
+ference on artiﬁcial intelligence and data analytics (CAIDA),
+Riyadh, Saudi Arabia, 6–7, pp 275–277.
+35. Batool T, Abuelnoor M, El Boutari O, Aloul F, Sagahyroon A
+(2021) Predicting hospital no-shows using machine learning.
+In: 2020 international conference on internet of things and
+intelligence system (IoTaIS), pp 142–148
+36. Incze E, Holborn P, Higgs G, Ware A (2021) Using machine
+learning tools to investigate factors associated with trends in ‘no-
+shows’ in outpatient appointments. Health Place 67:102496
+Publisher’s Note Springer Nature remains neutral with regard to
+jurisdictional claims in published maps and institutional afﬁliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds
+exclusive rights to this article under a publishing agreement with theauthor(s) or other rightsholder(s); author self-archiving of the
+accepted manuscript version of this article is solely governed by the
+terms of such publishing agreement and applicable law.366 Neural Computing and Applications (2025) 37:341–366
+123
+
